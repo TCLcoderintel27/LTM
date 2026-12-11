@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Policy Calculator</title>
+
+<style>
+
+/* ===== GENERAL ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #74ebd5,
+        #9face6,
+        #ffb6f9,
+        #ffe66d
+    );
+
+    background-size: 400% 400%;
+    animation: rainbow 12s ease infinite;
+
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes rainbow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== CALCULATOR ===== */
+
+.calculator {
+    background: rgba(255,255,255,0.97);
+
+    width: 100%;
+    max-width: 480px;
+
+    padding: 30px;
+    border-radius: 25px;
+
+    border: 4px solid white;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* ===== HEADINGS ===== */
+
+h1 {
+    text-align: center;
+    color: #7135d9;
+    font-size: 27px;
+    margin-top: 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #7135d9;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-top: 25px;
+    padding-bottom: 8px;
+
+    border-bottom: 2px dashed #b99cff;
+}
+
+/* ===== POLICY INFORMATION ===== */
+
+.policy-info {
+    background: linear-gradient(
+        135deg,
+        #fff3b0,
+        #ffd6a5
+    );
+
+    border: 2px solid #ffb703;
+
+    padding: 14px;
+    border-radius: 15px;
+
+    text-align: center;
+    color: #694400;
+    font-weight: bold;
+}
+
+/* ===== LABELS ===== */
+
+label {
+    display: block;
+
+    margin-top: 17px;
+    margin-bottom: 8px;
+
+    font-weight: bold;
+    color: #49396d;
+}
+
+/* ===== INPUTS ===== */
+
+input, select {
+    width: 100%;
+    padding: 13px;
+
+    border: 2px solid #a78bfa;
+    border-radius: 12px;
+
+    background: #faf8ff;
+    color: #333;
+
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    outline: none;
+
+    border-color: #ff69b4;
+
+    box-shadow:
+        0 0 10px rgba(255,105,180,0.3);
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    width: 100%;
+
+    padding: 15px;
+    margin-top: 25px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calculate-btn {
+    background: linear-gradient(
+        90deg,
+        #ff4b91,
+        #ff8a00
+    );
+
+    color: white;
+
+    box-shadow:
+        0 5px 0 #ce4260;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #e9e4ff;
+    color: #6236b3;
+    margin-top: 15px;
+}
+
+/* ===== RESULT ===== */
+
+#result {
+    display: none;
+
+    margin-top: 25px;
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background: #f4f0ff;
+
+    border: 2px dashed #a78bfa;
+
+    text-align: center;
+}
+
+.time-result {
+    font-size: 22px;
+    font-weight: bold;
+
+    color: #7135d9;
+
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+/* ===== POLICY STATUS ===== */
+
+.policy {
+    padding: 16px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+/* WITHIN POLICY */
+
+.within-policy {
+    background: #d4f8df;
+
+    color: #086b35;
+
+    border: 2px solid #20c997;
+}
+
+/* OUT OF POLICY */
+
+.out-policy {
+    background: #ffe0e5;
+
+    color: #b00020;
+
+    border: 2px solid #ff4d6d;
+}
+
+/* ===== FBP APPROVAL ===== */
+
+.fbp-policy {
+    background: linear-gradient(
+        135deg,
+        #fff3b0,
+        #ffd166
+    );
+
+    color: #805000;
+
+    border: 3px solid #ff9800;
+
+    border-radius: 15px;
+
+    padding: 18px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-top: 15px;
+
+    animation: fbpGlow 2s infinite;
+}
+
+@keyframes fbpGlow {
+    0% {
+        box-shadow: 0 0 5px #ffb703;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #ff9800;
+    }
+
+    100% {
+        box-shadow: 0 0 5px #ffb703;
+    }
+}
+
+/* ===== ERROR ===== */
+
+.error {
+    background: #ffe0e5 !important;
+
+    color: #b00020 !important;
+
+    border: 2px solid #ff4d6d !important;
+}
+
+/* ===== SUMMARY ===== */
+
+.summary {
+    margin-top: 20px;
+
+    background: white;
+
+    padding: 15px;
+    border-radius: 12px;
+
+    text-align: left;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+.summary-title {
+    color: #7135d9;
+
+    font-weight: bold;
+    font-size: 18px;
+
+    margin-bottom: 8px;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    text-align: center;
+
+    font-size: 12px;
+    color: #777;
+
+    margin-top: 20px;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:500px) {
+    .calculator {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h1>🌈 Order Policy Calculator</h1>
+
+<div class="subtitle">
+    📅 Date, Time, Order & Payment Checker
+</div>
+
+<div class="policy-info">
+    ⏱️ Policy Limit<br>
+    30 Days, 23 Hours, 59 Minutes
+</div>
+
+<!-- DATE AND TIME -->
+
+<div class="section-title">
+    📅 Date & Time Details
+</div>
+
+<label for="startDateTime">
+    🚀 From Date & Time
+</label>
+
+<input
+    type="datetime-local"
+    id="startDateTime"
+    step="60"
+>
+
+<label for="endDateTime">
+    🎯 To Date & Time
+</label>
+
+<input
+    type="datetime-local"
+    id="endDateTime"
+    step="60"
+>
+
+<!-- ORDER INFORMATION -->
+
+<div class="section-title">
+    🛒 Order Information
+</div>
+
+<label for="orderSource">
+    📦 Order Source
+</label>
+
+<select id="orderSource">
+
+    <option value="">
+        -- Select Order Source --
+    </option>
+
+    <option value="Quote">
+        📄 Quote
+    </option>
+
+    <option value="eStore">
+        🛒 eStore
+    </option>
+
+</select>
+
+<label for="paymentMethod">
+    💳 Payment Method
+</label>
+
+<select id="paymentMethod">
+
+    <option value="">
+        -- Select Payment Method --
+    </option>
+
+    <option value="Upfront Payment">
+        💳 Upfront Payment
+    </option>
+
+    <option value="Pay by Invoice">
+        🧾 Pay by Invoice
+    </option>
+
+</select>
+
+<!-- BUTTONS -->
+
+<button
+    class="calculate-btn"
+    type="button"
+    onclick="calculatePolicy()"
+>
+    ✨ Check Policy ✨
+</button>
+
+<button
+    class="reset-btn"
+    type="button"
+    onclick="resetCalculator()"
+>
+    🔄 Reset Calculator
+</button>
+
+<!-- RESULT -->
+
+<div id="result" aria-live="polite"></div>
+
+<div class="footer">
+    🌟 Order Policy Checker 🌟
+</div>
+
+</div>
+
+<script>
+
+/* ===== CALCULATE POLICY ===== */
+
+function calculatePolicy() {
+
+    const startInput =
+        document.getElementById("startDateTime").value;
+
+    const endInput =
+        document.getElementById("endDateTime").value;
+
+    const orderSource =
+        document.getElementById("orderSource").value;
+
+    const paymentMethod =
+        document.getElementById("paymentMethod").value;
+
+    const result =
+        document.getElementById("result");
+
+    result.style.display = "block";
+    result.classList.remove("error");
+
+    /* VALIDATION */
+
+    if (
+        !startInput ||
+        !endInput ||
+        !orderSource ||
+        !paymentMethod
+    ) {
+
+        result.textContent =
+            "🤔 Please complete all fields before checking.";
+
+        result.classList.add("error");
+        return;
+    }
+
+    /* CONVERT DATES */
+
+    const startDate = new Date(startInput);
+    const endDate = new Date(endInput);
+
+    const difference =
+        endDate.getTime() - startDate.getTime();
+
+    if (
+        !Number.isFinite(difference) ||
+        difference < 0
+    ) {
+
+        result.textContent =
+            "🛑 Please enter valid dates. The To Date & Time must not be earlier than the From Date & Time.";
+
+        result.classList.add("error");
+        return;
+    }
+
+    /* TIME CONSTANTS */
+
+    const minute = 60 * 1000;
+    const hour = 60 * minute;
+    const day = 24 * hour;
+
+    /* POLICY LIMIT */
+
+    const policyLimit =
+        (30 * day) +
+        (23 * hour) +
+        (59 * minute);
+
+    /* CALCULATE DURATION */
+
+    const days =
+        Math.floor(difference / day);
+
+    const hours =
+        Math.floor(
+            (difference % day) / hour
+        );
+
+    const minutes =
+        Math.floor(
+            (difference % hour) / minute
+        );
+
+    /* ===== POLICY DECISION ===== */
+
+    let policyStatus = "";
+
+    /* QUOTE ORDERS */
+
+    if (orderSource === "Quote") {
+
+        if (difference <= policyLimit) {
+
+            policyStatus =
+                "<div class='policy within-policy'>" +
+                "✅ WITHIN POLICY ✅" +
+                "<br><br>" +
+                "<small>Quote order is within the policy period.</small>" +
+                "</div>";
+
+        } else {
+
+            policyStatus =
+                "<div class='policy fbp-policy'>" +
+                "⚠️ FBP APPROVAL REQUIRED ⚠️" +
+                "<br><br>" +
+                "<small>Quote order is out of policy.</small>" +
+                "<br><br>" +
+                "📞 Contact for FBP Approval" +
+                "</div>";
+
+        }
+
+    }
+
+    /* ESTORE ORDERS */
+
+    else if (orderSource === "eStore") {
+
+        if (difference <= policyLimit) {
+
+            policyStatus =
+                "<div class='policy within-policy'>" +
+                "🎉 WITHIN POLICY 🎉" +
+                "<br><br>" +
+                "<small>eStore order is within the policy period.</small>" +
+                "</div>";
+
+        } else {
+
+            policyStatus =
+                "<div class='policy out-policy'>" +
+                "🚨 OUT OF POLICY 🚨" +
+                "<br><br>" +
+                "<small>eStore order exceeds the policy period.</small>" +
+                "</div>";
+
+        }
+
+    }
+
+    /* ===== DISPLAY RESULT ===== */
+
+    result.innerHTML =
+
+        "<h3>🔎 Calculation Result</h3>" +
+
+        "<div class='time-result'>" +
+
+        days + " Days<br>" +
+
+        hours + " Hours<br>" +
+
+        minutes + " Minutes" +
+
+        "</div>" +
+
+        policyStatus +
+
+        "<div class='summary'>" +
+
+        "<div class='summary-title'>" +
+        "📋 Order Summary" +
+        "</div>" +
+
+        "<strong>📦 Order Source:</strong> " +
+        orderSource + "<br>" +
+
+        "<strong>💳 Payment Method:</strong> " +
+        paymentMethod + "<br>" +
+
+        "<strong>📅 From:</strong> " +
+        startInput.replace("T", " ") + "<br>" +
+
+        "<strong>📅 To:</strong> " +
+        endInput.replace("T", " ") +
+
+        "</div>";
+
+}
+
+/* ===== RESET ===== */
+
+function resetCalculator() {
+
+    document.getElementById("startDateTime").value = "";
+
+    document.getElementById("endDateTime").value = "";
+
+    document.getElementById("orderSource").value = "";
+
+    document.getElementById("paymentMethod").value = "";
+
+    const result =
+        document.getElementById("result");
+
+    result.style.display = "none";
+    result.innerHTML = "";
+    result.classList.remove("error");
+
+}
+
+</script>
+
+</body>
+</html>
