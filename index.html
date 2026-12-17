@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autodesk Return Policy Assistant</title>
+
+<title>AI Customer Support Assistant</title>
 
 <style>
 * {
@@ -11,1318 +12,399 @@
 }
 
 body {
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    background: linear-gradient(
-        135deg,
-        #74ebd5,
-        #9face6,
-        #ffb6f9,
-        #ffe66d
-    );
-    background-size: 400% 400%;
-    animation: rainbow 14s ease infinite;
-    min-height: 100vh;
     margin: 0;
-    padding: 25px 12px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
-@keyframes rainbow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.calculator {
-    background: rgba(255,255,255,0.97);
-    width: 100%;
-    max-width: 680px;
-    padding: 30px;
-    border-radius: 25px;
-    border: 4px solid white;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
-}
-
-h1 {
+header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 25px;
     text-align: center;
-    color: #7135d9;
-    font-size: 28px;
-    margin-top: 0;
 }
 
-.subtitle {
-    text-align: center;
-    color: #555;
-    line-height: 1.6;
-    margin-bottom: 22px;
+header h1 {
+    margin: 0 0 10px;
 }
 
-.policy-info {
-    background: linear-gradient(135deg,#fff3b0,#ffd6a5);
-    border: 2px solid #ffb703;
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.feature {
+    background: white;
+    padding: 18px 10px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+    color: #334155;
+}
+
+.feature:hover {
+    background: #e0e7ff;
+}
+
+.feature.active {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
+
+.chatbox {
+    background: white;
     border-radius: 15px;
-    padding: 15px;
-    color: #694400;
-    line-height: 1.7;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 }
 
-.section-title {
-    color: #7135d9;
-    font-size: 19px;
-    font-weight: bold;
-    margin-top: 28px;
-    padding-bottom: 9px;
-    border-bottom: 2px dashed #b99cff;
-}
-
-label {
-    display: block;
-    margin-top: 16px;
-    margin-bottom: 7px;
-    font-weight: bold;
-    color: #49396d;
-}
-
-input, select {
+textarea {
     width: 100%;
-    padding: 12px;
-    border: 2px solid #a78bfa;
-    border-radius: 11px;
-    background: #faf8ff;
-    color: #333;
+    height: 140px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
     font-size: 15px;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: #ff69b4;
-    box-shadow: 0 0 10px rgba(255,105,180,0.25);
-}
-
-.field-note {
-    color: #666;
-    font-size: 12px;
-    margin-top: 5px;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none !important;
+    resize: vertical;
 }
 
 button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 30px;
-    font-size: 17px;
-    font-weight: bold;
     cursor: pointer;
 }
 
-.calculate-btn {
-    background: linear-gradient(90deg,#ff4b91,#ff8a00);
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.action {
+    background: #4f46e5;
     color: white;
-    box-shadow: 0 5px 0 #ce4260;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-.reset-btn {
-    background: #e9e4ff;
-    color: #6236b3;
+.secondary {
+    background: #64748b;
 }
 
-#result {
-    display: none;
+.response {
     margin-top: 25px;
-    padding: 18px;
-    background: #f4f0ff;
-    border: 2px dashed #a78bfa;
-    border-radius: 18px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border-left: 4px solid #6366f1;
+    min-height: 100px;
+    white-space: pre-wrap;
+    line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-.result-title {
-    text-align: center;
-    color: #7135d9;
-}
-
-.duration {
-    text-align: center;
-    font-size: 23px;
-    font-weight: bold;
-    color: #7135d9;
-    line-height: 1.6;
-}
-
 .status {
-    padding: 17px;
-    border-radius: 13px;
-    text-align: center;
-    font-size: 19px;
-    font-weight: bold;
-    margin-top: 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #475569;
 }
 
-.success {
-    background: #d4f8df;
-    color: #086b35;
-    border: 2px solid #20c997;
+.dark {
+    background: #0f172a;
+    color: white;
 }
 
-.danger {
-    background: #ffe0e5;
-    color: #b00020;
-    border: 2px solid #ff4d6d;
+.dark .chatbox,
+.dark .feature {
+    background: #1e293b;
+    color: white;
 }
 
-.warning {
-    background: #fff0bd;
-    color: #805000;
-    border: 2px solid #ffb703;
+.dark .response {
+    background: #334155;
+    color: white;
 }
 
-.info {
-    background: #dceeff;
-    color: #154e83;
-    border: 2px solid #6aa9e9;
+.dark .feature.active {
+    background: #3730a3;
 }
 
-.summary {
-    background: white;
-    border-radius: 13px;
-    padding: 17px;
-    margin-top: 18px;
-    line-height: 1.8;
+.dark .status {
+    color: #cbd5e1;
 }
 
-.summary h3 {
-    color: #7135d9;
-    margin-top: 0;
+.dark textarea {
+    background: #334155;
+    color: white;
+    border-color: #64748b;
 }
 
-.summary ul {
-    padding-left: 22px;
-}
-
-.summary li {
-    margin-bottom: 9px;
-}
-
-.notice {
-    background: #fff8e8;
-    border-left: 4px solid #ffb703;
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 15px;
-    line-height: 1.6;
-}
-
-.footer {
-    text-align: center;
-    color: #666;
-    font-size: 12px;
-    margin-top: 24px;
-    line-height: 1.6;
-}
-
-@media(max-width:500px) {
-    .calculator { padding: 19px; }
-    h1 { font-size: 23px; }
-    .duration { font-size: 20px; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    body { animation: none; }
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="calculator">
+<header>
+    <h1>🤖 AI Customer Support Assistant</h1>
+    <p>Your Smart Support Companion</p>
+    <button class="action" onclick="toggleTheme()">
+        🌙 Toggle Dark Mode
+    </button>
+</header>
 
-<h1>🌈 Autodesk Return Policy Assistant</h1>
+<div class="container">
 
-<div class="subtitle">
-    📅 Check return eligibility, payment restrictions,
-    required approvals and next steps.
-</div>
+    <div class="features">
+        <button class="feature active"
+                onclick="selectFeature('chat',this)">
+            💬 AI Chat
+        </button>
 
-<div class="policy-info">
-    <strong>⏱️ Standard eStore Policy</strong><br>
-    📅 Monthly subscriptions: 15 days<br>
-    📅 Annual subscriptions: 30 days<br>
-    📅 3-Year subscriptions: 30 days<br>
-    📌 Use the first verified refund-request date.
-</div>
+        <button class="feature"
+                onclick="selectFeature('email',this)">
+            ✉️ Email Generator
+        </button>
 
-<div class="section-title">📅 Order & Request Dates</div>
+        <button class="feature"
+                onclick="selectFeature('grammar',this)">
+            📝 Grammar
+        </button>
 
-<label for="orderDate">Order Date & Time</label>
-<input type="datetime-local" id="orderDate" step="60">
+        <button class="feature"
+                onclick="selectFeature('summary',this)">
+            📋 Case Summary
+        </button>
 
-<label for="requestDate">First Verified Refund Request</label>
-<input type="datetime-local" id="requestDate" step="60">
+        <button class="feature"
+                onclick="selectFeature('troubleshoot',this)">
+            🔍 Troubleshooting
+        </button>
 
-<div class="field-note">
-    Enter when the customer first explicitly requested a refund
-    from Autodesk, not automatically the case creation date.
-</div>
+        <button class="feature"
+                onclick="selectFeature('roleplay',this)">
+            🎭 Roleplay
+        </button>
+    </div>
 
-<div class="section-title">🛒 Order Information</div>
+    <div class="chatbox">
 
-<label for="orderSource">Order Source</label>
-<select id="orderSource">
-    <option value="">-- Select --</option>
-    <option value="eStore">eStore / Online Store</option>
-    <option value="Quote">Quote / Sales DTC / CPQ</option>
-    <option value="Resale">Resale / Partner</option>
-</select>
+        <h2 id="featureTitle">💬 AI Chat</h2>
 
-<label for="subscriptionTerm">Subscription Term</label>
-<select id="subscriptionTerm">
-    <option value="">-- Select --</option>
-    <option value="Monthly">Monthly</option>
-    <option value="Annual">Annual</option>
-    <option value="3-Year">3-Year</option>
-</select>
+        <p id="description">
+            Ask a customer-support question.
+        </p>
 
-<label for="orderAction">Order Action</label>
-<select id="orderAction">
-    <option value="">-- Select --</option>
-    <option value="New">New Subscription</option>
-    <option value="Renewal">Renewal</option>
-    <option value="Extension">Extension</option>
-    <option value="Co-Term">Co-Term</option>
-</select>
+        <textarea id="userInput"
+          placeholder="Type your question here..."></textarea>
 
-<label for="returnType">Return Type</label>
-<select id="returnType">
-    <option value="">-- Select --</option>
-    <option value="Full">Full Order Return</option>
-    <option value="Partial Line">Partial Line Item Return</option>
-    <option value="Partial Seat">Partial Seat Count Return</option>
-</select>
+        <div class="actions">
+            <button class="action" id="generateBtn"
+                    onclick="generateResponse()">
+                ✨ Generate Response
+            </button>
 
-<label for="orderSystem">Order System</label>
-<select id="orderSystem">
-    <option value="">-- Select --</option>
-    <option value="O2P">O2P / Go-To-Market</option>
-    <option value="BIC">BIC</option>
-    <option value="Cleverbridge">Cleverbridge</option>
-    <option value="Other">Other / Unknown</option>
-</select>
+            <button class="action secondary"
+                    onclick="copyResponse()">
+                📋 Copy
+            </button>
 
-<div class="section-title">💳 Payment Information</div>
+            <button class="action secondary"
+                    onclick="clearAll()">
+                🗑️ Clear
+            </button>
+        </div>
 
-<label for="paymentMethod">Payment Method</label>
-<select id="paymentMethod">
-    <option value="">-- Select --</option>
-    <option value="Upfront">Upfront: Card / PayPal / Wallet</option>
-    <option value="Invoice">Pay by Invoice (LOC)</option>
-    <option value="BACS">BACS / SEPA Direct Debit</option>
-    <option value="iDEAL">iDEAL</option>
-    <option value="ACH">ACH / Other Direct Debit</option>
-    <option value="Plaid">Pay by Bank / Plaid</option>
-    <option value="Konbini">Konbini / ATM Bank Transfer</option>
-</select>
+        <p class="status" id="status" role="status">
+            Ready. AI connection not configured yet.
+        </p>
 
-<div id="invoiceSection" class="hidden">
+        <div class="response" id="response"
+             aria-live="polite">
+            Your AI response will appear here.
+        </div>
 
-    <label for="invoiceStatus">Invoice Status</label>
-    <select id="invoiceStatus">
-        <option value="">-- Select --</option>
-        <option value="Unpaid">Unpaid / Open</option>
-        <option value="Paid Online">Paid Online</option>
-        <option value="Paid Wire">Paid by Wire / Check</option>
-        <option value="Non-Payment">NON-PAYMENT in Pelican</option>
-    </select>
-
-</div>
-
-<div id="debitSection" class="hidden">
-
-    <label for="chargeback">Existing Chargeback?</label>
-    <select id="chargeback">
-        <option value="">-- Select --</option>
-        <option value="No">No</option>
-        <option value="Yes">Yes</option>
-        <option value="Unknown">Unknown</option>
-    </select>
-
-    <label for="debitChecks">ACH / Direct Debit Risk Checks</label>
-    <select id="debitChecks">
-        <option value="">-- Select --</option>
-        <option value="Clear">Completed, No Concerns</option>
-        <option value="Concern">Suspicious Activity Found</option>
-        <option value="Pending">Not Completed</option>
-    </select>
-
-</div>
-
-<div class="section-title">🔍 Mandatory Prechecks</div>
-
-<label for="requester">Who Requested the Return?</label>
-<select id="requester">
-    <option value="">-- Select --</option>
-    <option value="Verified">Verified Purchaser / Sold-To</option>
-    <option value="Same Company">Same Company, Explanation Verified</option>
-    <option value="VAD">Verified VAD / Resale Sold-To</option>
-    <option value="Agent Confirmed">Agent / Reseller with Customer Email</option>
-    <option value="Unverified">Unverified Requester</option>
-</select>
-
-<label for="exportStatus">Export Control Status</label>
-<select id="exportStatus">
-    <option value="">-- Select --</option>
-    <option value="Clear">Cleared</option>
-    <option value="Blocked">Blocked / Under Review</option>
-    <option value="Unknown">Not Checked</option>
-</select>
-
-<label for="lcStatus">License Compliance Order?</label>
-<select id="lcStatus">
-    <option value="">-- Select --</option>
-    <option value="No">No</option>
-    <option value="Yes">Yes</option>
-    <option value="Unknown">Not Checked</option>
-</select>
-
-<label for="latestOrder">Most Recent Order on Subscription?</label>
-<select id="latestOrder">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-    <option value="Unknown">Not Verified</option>
-</select>
-
-<label for="specialOrder">Special Order Condition</label>
-<select id="specialOrder">
-    <option value="None">None</option>
-    <option value="Flex">Flex Tokens</option>
-    <option value="ACS">ACS Mid-Term Switch</option>
-    <option value="Zero">O2P $0 Line Item</option>
-    <option value="SEZ">Indian SEZ Purchase</option>
-</select>
-
-<div class="section-title">📦 MYAB & Approval Details</div>
-
-<label for="myab">MYAB / Multiple Paid Bill Plans?</label>
-<select id="myab">
-    <option value="">-- Select --</option>
-    <option value="No">No</option>
-    <option value="One">MYAB - One Paid Bill Plan</option>
-    <option value="Multiple">MYAB - Multiple Paid Bill Plans</option>
-</select>
-
-<div id="myabSection" class="hidden">
-
-    <label for="billingYear">Billing Period</label>
-    <select id="billingYear">
-        <option value="Year1">Year 1</option>
-        <option value="Year2">Year 2</option>
-        <option value="Year3">Year 3</option>
-    </select>
-
-    <label for="billingScope">Billings Requested for Return</label>
-    <select id="billingScope">
-        <option value="Latest">Latest Billing Only</option>
-        <option value="All">All Paid Billings</option>
-    </select>
-
-</div>
-
-<label for="fbpApproval">FBP Approval Status</label>
-<select id="fbpApproval">
-    <option value="Not Requested">Not Requested</option>
-    <option value="Pending">Pending</option>
-    <option value="Approved">Approved</option>
-    <option value="Rejected">Rejected</option>
-</select>
-
-<label for="customerInformed">Customer Informed of Subscription Impact?</label>
-<select id="customerInformed">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes, Customer Confirmed</option>
-    <option value="No">No / Pending</option>
-</select>
-
-<label for="returnReason">Return Reason Collected?</label>
-<select id="returnReason">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-</select>
-
-<button type="button"
-        class="calculate-btn"
-        onclick="calculatePolicy()">
-    ✨ Check Return Policy ✨
-</button>
-
-<button type="button"
-        class="reset-btn"
-        onclick="resetCalculator()">
-    🔄 Reset Calculator
-</button>
-
-<div id="result" aria-live="polite"></div>
-
-<div class="footer">
-    Decision-support tool only.<br>
-    Verify current Autodesk procedures and required approvals
-    before processing any return.
-</div>
-
+    </div>
 </div>
 
 <script>
 
-// ===== HELPERS =====
+// Replace this with your deployed backend URL.
+// Never put an AI API key in this HTML file.
+const API_URL = "https://puppy-ai-free.sumabalaeie-16a.workers.dev";
 
-function value(id) {
-    return document.getElementById(id).value;
-}
+let currentFeature = "chat";
+let conversation = [];
 
-function show(id, visible) {
-    document.getElementById(id).classList.toggle(
-        "hidden", !visible
-    );
-}
-
-function addUnique(list, message) {
-    if (!list.includes(message)) {
-        list.push(message);
+const features = {
+    chat: {
+        title: "💬 AI Chat",
+        description: "Ask a customer-support question."
+    },
+    email: {
+        title: "✉️ Email Generator",
+        description: "Describe the email you want to write."
+    },
+    grammar: {
+        title: "📝 Grammar Correction",
+        description: "Enter a sentence to improve."
+    },
+    summary: {
+        title: "📋 Case Summarizer",
+        description: "Enter an anonymized case description."
+    },
+    troubleshoot: {
+        title: "🔍 Troubleshooting Assistant",
+        description: "Describe the customer's technical issue."
+    },
+    roleplay: {
+        title: "🎭 Customer Roleplay",
+        description: "Describe a customer scenario or reply."
     }
-}
+};
 
-function formatList(items) {
-    const ul = document.createElement("ul");
+function selectFeature(feature, button) {
+    currentFeature = feature;
+    conversation = [];
 
-    items.forEach(function(text) {
-        const li = document.createElement("li");
-        li.textContent = text;
-        ul.appendChild(li);
+    document.getElementById("featureTitle").textContent =
+        features[feature].title;
+
+    document.getElementById("description").textContent =
+        features[feature].description;
+
+    document.querySelectorAll(".feature").forEach(b => {
+        b.classList.remove("active");
     });
 
-    return ul;
+    button.classList.add("active");
+
+    document.getElementById("response").textContent =
+        "Enter your request to get started.";
+
+    document.getElementById("userInput").value = "";
 }
 
-function addSection(parent, title, items) {
-    if (items.length === 0) return;
-
-    const section = document.createElement("div");
-    section.className = "summary";
-
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-
-    section.appendChild(heading);
-    section.appendChild(formatList(items));
-    parent.appendChild(section);
+function toggleTheme() {
+    document.body.classList.toggle("dark");
 }
 
-// ===== DYNAMIC FIELDS =====
+async function generateResponse() {
 
-function updateFields() {
+    const input =
+        document.getElementById("userInput").value.trim();
 
-    show(
-        "invoiceSection",
-        value("paymentMethod") === "Invoice"
-    );
+    const output = document.getElementById("response");
+    const status = document.getElementById("status");
+    const button = document.getElementById("generateBtn");
 
-    show(
-        "debitSection",
-        value("paymentMethod") === "ACH"
-    );
-
-    show(
-        "myabSection",
-        value("myab") === "Multiple"
-    );
-}
-
-document.getElementById("paymentMethod")
-    .addEventListener("change", updateFields);
-
-document.getElementById("myab")
-    .addEventListener("change", updateFields);
-
-// ===== MAIN CALCULATOR =====
-
-function calculatePolicy() {
-
-    const result = document.getElementById("result");
-
-    result.style.display = "block";
-    result.replaceChildren();
-
-    const required = [
-        "orderDate",
-        "requestDate",
-        "orderSource",
-        "subscriptionTerm",
-        "orderAction",
-        "returnType",
-        "orderSystem",
-        "paymentMethod",
-        "requester",
-        "exportStatus",
-        "lcStatus",
-        "latestOrder",
-        "myab",
-        "customerInformed",
-        "returnReason"
-    ];
-
-    if (required.some(id => !value(id))) {
-        showError("Please complete all required fields.");
+    if (!input) {
+        status.textContent = "Please enter a message.";
         return;
     }
 
-    if (
-        value("paymentMethod") === "Invoice" &&
-        !value("invoiceStatus")
-    ) {
-        showError("Please select the invoice status.");
+    if (!API_URL) {
+        status.textContent = "AI backend not connected.";
+        output.textContent =
+            "The interface is ready, but an AI backend " +
+            "must be configured before generating responses.";
         return;
     }
 
-    if (
-        value("paymentMethod") === "ACH" &&
-        (!value("chargeback") || !value("debitChecks"))
-    ) {
-        showError("Please complete Direct Debit checks.");
-        return;
-    }
-
-    const orderDate = new Date(value("orderDate"));
-    const requestDate = new Date(value("requestDate"));
-
-    const difference =
-        requestDate.getTime() - orderDate.getTime();
-
-    if (!Number.isFinite(difference) || difference < 0) {
-        showError(
-            "Enter valid dates. The refund request cannot be earlier than the order."
-        );
-        return;
-    }
-
-    const minute = 60000;
-    const hour = 60 * minute;
-    const day = 24 * hour;
-
-    const days = Math.floor(difference / day);
-    const hours = Math.floor((difference % day) / hour);
-    const minutes = Math.floor((difference % hour) / minute);
-
-    const source = value("orderSource");
-    const term = value("subscriptionTerm");
-    const payment = value("paymentMethod");
-    const system = value("orderSystem");
-    const myab = value("myab");
-
-    const blockers = [];
-    const approvals = [];
-    const reviews = [];
-    const steps = [];
-    const notes = [];
-
-    // ===== POLICY WINDOW =====
-
-    let policyDays = null;
-    let withinPolicy = null;
-    let policyDescription = "";
-
-    if (source === "eStore") {
-
-        policyDays = term === "Monthly" ? 15 : 30;
-
-        policyDescription =
-            "eStore " + term +
-            ": " + policyDays + "-day return window.";
-
-    } else if (
-        source === "Resale" &&
-        myab !== "No" &&
-        term !== "Monthly"
-    ) {
-
-        policyDays = 45;
-
-        policyDescription =
-            "MYAB resale: 45-day window described in the supplied policy.";
-
-    } else {
-
-        policyDescription =
-            "The supplied policy does not fully establish " +
-            "the standard return window for this order category.";
-
-        addUnique(
-            reviews,
-            "Verify the applicable Quote/Resale return window " +
-            "using the relevant internal policy before proceeding."
-        );
-    }
-
-    if (policyDays !== null) {
-
-        withinPolicy =
-            difference <= policyDays * day;
-
-        if (!withinPolicy) {
-
-            addUnique(
-                notes,
-                "The verified request exceeds the applicable return window."
-            );
-
-            if (value("fbpApproval") === "Approved") {
-
-                addUnique(
-                    reviews,
-                    "FBP approval is recorded. Verify the approval " +
-                    "scope and all other return requirements."
-                );
-
-            } else if (
-                value("fbpApproval") === "Rejected"
-            ) {
-
-                addUnique(
-                    blockers,
-                    "Out-of-policy exception approval was rejected."
-                );
-
-            } else {
-
-                addUnique(
-                    approvals,
-                    "Out-of-policy return: obtain FBP approval " +
-                    "under article 000369497 before processing."
-                );
-            }
-
-        }
-    }
-
-    // ===== REQUESTER VERIFICATION =====
-
-    if (value("requester") === "Unverified") {
-
-        addUnique(
-            blockers,
-            "Requester is not verified. Complete purchaser/Sold-To verification."
-        );
-
-    } else if (
-        source === "Resale" &&
-        value("requester") !== "VAD"
-    ) {
-
-        addUnique(
-            reviews,
-            "Resale return must be requested by the VAD/Sold-To. " +
-            "A Reseller of Record request alone is insufficient."
-        );
-
-    } else if (
-        source !== "Resale" &&
-        value("requester") === "VAD"
-    ) {
-
-        addUnique(
-            reviews,
-            "Verify that the requester is authorized for this non-resale order."
-        );
-
-    }
-
-    if (value("requester") === "Agent Confirmed") {
-
-        addUnique(
-            reviews,
-            "Confirm that explicit end-customer email approval is retained. " +
-            "FBP approval does not replace this requirement."
-        );
-    }
-
-    // ===== EXPORT CONTROL =====
-
-    if (value("exportStatus") === "Blocked") {
-
-        addUnique(
-            blockers,
-            "Export Control block/review: do not process until cleared by ECS."
-        );
-
-    } else if (value("exportStatus") === "Unknown") {
-
-        addUnique(
-            reviews,
-            "Check customer, CSN and subscription Export Control status in Pelican."
-        );
-    }
-
-    // ===== LICENSE COMPLIANCE =====
-
-    if (value("lcStatus") === "Yes") {
-
-        addUnique(
-            blockers,
-            "License Compliance order: do not process. Inform the Sales LC representative."
-        );
-
-    } else if (value("lcStatus") === "Unknown") {
-
-        addUnique(
-            reviews,
-            "Verify that the order Context field does not indicate LC."
-        );
-    }
-
-    // ===== MOST RECENT ORDER =====
-
-    if (value("latestOrder") === "No") {
-
-        addUnique(
-            blockers,
-            "This is not the latest order. Later orders must be returned first."
-        );
-
-    } else if (value("latestOrder") === "Unknown") {
-
-        addUnique(
-            reviews,
-            "Verify the most recent order using Subscription Activity in Pelican."
-        );
-    }
-
-    // ===== RETURN TYPE =====
-
-    if (value("returnType") === "Partial Seat") {
-
-        addUnique(
-            blockers,
-            "Partial seat-count returns are not supported."
-        );
-
-    }
-
-    if (
-        value("returnType") === "Partial Line" &&
-        system === "BIC"
-    ) {
-
-        addUnique(
-            blockers,
-            "BIC partial order returns are not supported."
-        );
-    }
-
-    if (
-        value("returnType") === "Partial Line" &&
-        system !== "O2P" &&
-        system !== "BIC"
-    ) {
-
-        addUnique(
-            reviews,
-            "Verify partial line-item eligibility for this order system."
-        );
-    }
-
-    // ===== SPECIAL ORDERS =====
-
-    if (system === "Cleverbridge") {
-
-        addUnique(
-            reviews,
-            "Cleverbridge order: follow article 000597784 instead of the standard Pelican flow."
-        );
-    }
-
-    if (system === "Other") {
-
-        addUnique(
-            reviews,
-            "Confirm the order system and applicable return procedure."
-        );
-    }
-
-    if (value("specialOrder") === "Flex") {
-
-        addUnique(
-            reviews,
-            "Flex order: review article 000452406 for specific return rules."
-        );
-    }
-
-    if (value("specialOrder") === "ACS") {
-
-        addUnique(
-            blockers,
-            "ACS mid-term subscription switches are not eligible for return."
-        );
-    }
-
-    if (value("specialOrder") === "Zero") {
-
-        addUnique(
-            reviews,
-            "O2P $0 line item: standard Refund is unavailable. " +
-            "Follow the specific Mark as Refunded procedure; no funds are credited."
-        );
-    }
-
-    if (value("specialOrder") === "SEZ") {
-
-        addUnique(
-            reviews,
-            "Indian SEZ purchase: verify AR/CFS handling and " +
-            "direct the customer to an authorized partner as applicable."
-        );
-    }
-
-    // ===== PAYMENT RULES =====
-
-    if (payment === "BACS") {
-
-        addUnique(
-            blockers,
-            "BACS/SEPA orders cannot be returned in Pelican. " +
-            "Follow article 000474082 and direct the customer " +
-            "to their bank for chargeback guidance."
-        );
-    }
-
-    if (payment === "iDEAL") {
-
-        addUnique(
-            reviews,
-            "iDEAL: check Adyen to identify the backend process. " +
-            "Follow article 000474082. Do not recommend a bank chargeback."
-        );
-    }
-
-    if (payment === "ACH") {
-
-        if (value("chargeback") === "Yes") {
-
-            addUnique(
-                blockers,
-                "Existing chargeback: do not initiate a return. " +
-                "Wait for the bank chargeback process."
-            );
-
-        } else if (value("chargeback") === "Unknown") {
-
-            addUnique(
-                reviews,
-                "Confirm whether a chargeback was already requested."
-            );
+    button.disabled = true;
+    status.textContent = "Generating response...";
+    output.textContent = "Please wait...";
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                feature: currentFeature,
+                message: input,
+                history: conversation.slice(-10)
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Request failed: " + response.status);
         }
 
-        if (difference < 5 * day) {
+        const data = await response.json();
 
-            addUnique(
-                reviews,
-                "ACH/Direct Debit: do not initiate within five business days " +
-                "of the order date. Verify the business-day hold separately."
-            );
+        if (typeof data.reply !== "string") {
+            throw new Error("Invalid server response");
         }
 
-        if (value("debitChecks") === "Concern") {
+        output.textContent = data.reply;
 
-            addUnique(
-                blockers,
-                "Suspicious Direct Debit activity identified. " +
-                "Do not issue the return under the standard procedure."
-            );
-
-        } else if (value("debitChecks") === "Pending") {
-
-            addUnique(
-                reviews,
-                "Complete Direct Debit fraud and payment-history checks."
-            );
-        }
-    }
-
-    if (payment === "Plaid") {
-
-        addUnique(
-            notes,
-            "Plaid returns may be held for up to two days after settlement. " +
-            "Total processing may take approximately 3-4 days."
-        );
-    }
-
-    if (payment === "Konbini") {
-
-        addUnique(
-            reviews,
-            "Follow article 000502978 for Konbini/ATM returns."
-        );
-    }
-
-    if (payment === "Invoice") {
-
-        if (system !== "O2P") {
-
-            addUnique(
-                reviews,
-                "Pay by Invoice (LOC) is documented for O2P orders. " +
-                "Verify the order and payment classification."
-            );
-        }
-
-        const invoice = value("invoiceStatus");
-
-        if (invoice === "Non-Payment") {
-
-            addUnique(
-                blockers,
-                "NON-PAYMENT status: a return is no longer possible, " +
-                "even with out-of-policy approval."
-            );
-
-        } else if (invoice === "Unpaid") {
-
-            addUnique(
-                notes,
-                "Unpaid invoice: a Credit Memo can offset the invoice. " +
-                "No funds are returned to the customer."
-            );
-
-        } else if (invoice === "Paid Online") {
-
-            addUnique(
-                notes,
-                "Paid online: funds should automatically return " +
-                "to the original payment method."
-            );
-
-        } else if (invoice === "Paid Wire") {
-
-            addUnique(
-                notes,
-                "Paid by wire/check: credit is issued to the Payer account. " +
-                "For payment return requests, see article 000604325."
-            );
-        }
-    }
-
-    // ===== MYAB =====
-
-    if (myab === "Multiple") {
-
-        addUnique(
-            reviews,
-            "Multiple paid bill plans: verify all paid billings " +
-            "and the original order date."
+        conversation.push(
+            {role: "user", content: input},
+            {role: "assistant", content: data.reply}
         );
 
-        if (value("billingScope") === "All") {
+        status.textContent = "Response generated successfully.";
 
-            addUnique(
-                steps,
-                "After the applicable Pelican return, open an EBSO Ops Hub " +
-                "ticket for earlier paid billings. Include order number, " +
-                "CSN, purchaser/payer details and FBP approval if applicable."
-            );
-        }
+    } catch (error) {
 
-        if (value("billingYear") !== "Year1") {
+        output.textContent =
+            "Unable to generate a response. " +
+            "Please check your backend connection.";
 
-            if (value("fbpApproval") !== "Approved") {
+        status.textContent = error.message;
 
-                addUnique(
-                    approvals,
-                    "MYAB Year 2/3 out-of-policy return exceptions require FBP approval."
-                );
-
-            } else {
-
-                addUnique(
-                    reviews,
-                    "Confirm FBP approval covers the requested MYAB billing period."
-                );
-            }
-
-            addUnique(
-                notes,
-                "For an approved Year 2/3 exception, only the latest billing " +
-                "is funded through the standard return. Earlier billings " +
-                "require separate EBSO assistance."
-            );
-        }
-
-        addUnique(
-            notes,
-            "Do not advise customers to skip future MYAB payments " +
-            "or wait for shutoff/dunning."
-        );
+    } finally {
+        button.disabled = false;
     }
-
-    // ===== CUSTOMER CONFIRMATION =====
-
-    if (value("customerInformed") === "No") {
-
-        addUnique(
-            reviews,
-            "Explain the subscription impact and obtain customer confirmation."
-        );
-    }
-
-    if (value("returnReason") === "No") {
-
-        addUnique(
-            reviews,
-            "Collect and document the customer's return reason."
-        );
-    }
-
-    // ===== SUBSCRIPTION IMPACT =====
-
-    if (
-        value("orderAction") === "New" ||
-        value("orderAction") === "Co-Term"
-    ) {
-
-        addUnique(
-            notes,
-            "New/Co-Term return: subscription terminates immediately. " +
-            "Customer must purchase a new subscription for continued access."
-        );
-
-    } else {
-
-        addUnique(
-            notes,
-            "Renewal/Extension return: original subscription end " +
-            "and shutoff dates are reinstated. Renewal eligibility " +
-            "depends on whether the subscription is terminated."
-        );
-    }
-
-    addUnique(
-        notes,
-        "Returns go to the original payment method, subject to " +
-        "the documented Pay by Invoice credit-memo process."
-    );
-
-    addUnique(
-        notes,
-        "Return transactions cannot be reversed."
-    );
-
-    // ===== PROCESSING STEPS =====
-
-    addUnique(
-        steps,
-        "Verify the order date, most recent order and selected line items."
-    );
-
-    addUnique(
-        steps,
-        "Check all relevant approvals, purchaser confirmation and payment restrictions."
-    );
-
-    if (system === "O2P") {
-
-        addUnique(
-            steps,
-            "For eligible O2P returns, select the correct line items, " +
-            "use Refund in Pelican, enter the case number and confirm."
-        );
-
-        addUnique(
-            steps,
-            "Verify REFUND REQUEST and subsequently REFUND " +
-            "in Pelican Transactions."
-        );
-    }
-
-    addUnique(
-        steps,
-        "Inform the customer about subscription impact, " +
-        "processing expectations and the automated return email."
-    );
-
-    addUnique(
-        steps,
-        "Log the return reason in the Commercial Support Returns Tracker."
-    );
-
-    // ===== FINAL DECISION =====
-
-    let statusText = "";
-    let statusClass = "";
-
-    if (blockers.length > 0) {
-
-        statusText = "🛑 DO NOT PROCESS";
-        statusClass = "danger";
-
-    } else if (approvals.length > 0) {
-
-        statusText = "⚠️ FBP / EXCEPTION APPROVAL REQUIRED";
-        statusClass = "warning";
-
-    } else if (reviews.length > 0) {
-
-        statusText = "🔎 ADDITIONAL REVIEW REQUIRED";
-        statusClass = "info";
-
-    } else if (withinPolicy === true) {
-
-        statusText = "✅ WITHIN POLICY - PRECHECKS COMPLETE";
-        statusClass = "success";
-
-    } else if (
-        withinPolicy === false &&
-        value("fbpApproval") === "Approved"
-    ) {
-
-        statusText = "✅ FBP APPROVED - VERIFY BEFORE PROCESSING";
-        statusClass = "warning";
-
-    } else {
-
-        statusText = "🔎 POLICY VERIFICATION REQUIRED";
-        statusClass = "info";
-    }
-
-    // ===== DISPLAY =====
-
-    const heading = document.createElement("h2");
-    heading.className = "result-title";
-    heading.textContent = "🔎 Return Policy Result";
-
-    const duration = document.createElement("div");
-    duration.className = "duration";
-    duration.textContent =
-        days + " Days, " +
-        hours + " Hours, " +
-        minutes + " Minutes";
-
-    const status = document.createElement("div");
-    status.className = "status " + statusClass;
-    status.textContent = statusText;
-
-    result.appendChild(heading);
-    result.appendChild(duration);
-    result.appendChild(status);
-
-    const policySummary = [
-        "Order Source: " + source,
-        "Subscription Term: " + term,
-        "Order Action: " + value("orderAction"),
-        "Payment Method: " + payment,
-        "Policy Rule: " + policyDescription,
-        "Policy Window: " +
-            (policyDays === null
-                ? "Requires verification"
-                : policyDays + " days"),
-        "Time Eligibility: " +
-            (withinPolicy === null
-                ? "Not determined"
-                : withinPolicy
-                    ? "Within applicable window"
-                    : "Outside applicable window"),
-        "FBP Status: " + value("fbpApproval")
-    ];
-
-    addSection(
-        result,
-        "📋 Order & Policy Summary",
-        policySummary
-    );
-
-    addSection(
-        result,
-        "🛑 Processing Blockers",
-        blockers
-    );
-
-    addSection(
-        result,
-        "⚠️ Required Approvals",
-        approvals
-    );
-
-    addSection(
-        result,
-        "🔎 Additional Checks",
-        reviews
-    );
-
-    addSection(
-        result,
-        "📌 Important Information",
-        notes
-    );
-
-    addSection(
-        result,
-        "✅ Recommended Next Steps",
-        steps
-    );
-
-    const disclaimer = document.createElement("div");
-    disclaimer.className = "notice";
-    disclaimer.textContent =
-        "This result is decision support, not authorization " +
-        "to issue a refund. Confirm current policy, order details, " +
-        "customer authorization and required approvals before processing.";
-
-    result.appendChild(disclaimer);
 }
 
-// ===== ERROR =====
+async function copyResponse() {
 
-function showError(message) {
+    const text =
+        document.getElementById("response").textContent;
 
-    const result = document.getElementById("result");
-
-    result.style.display = "block";
-    result.replaceChildren();
-
-    const box = document.createElement("div");
-    box.className = "status danger";
-    box.textContent = "🛑 " + message;
-
-    result.appendChild(box);
+    try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("status").textContent =
+            "Response copied!";
+    } catch {
+        document.getElementById("status").textContent =
+            "Copy unavailable. Please select and copy the text.";
+    }
 }
 
-// ===== RESET =====
+function clearAll() {
 
-function resetCalculator() {
+    document.getElementById("userInput").value = "";
 
-    document.querySelectorAll(
-        ".calculator input, .calculator select"
-    ).forEach(function(element) {
+    document.getElementById("response").textContent =
+        "Your AI response will appear here.";
 
-        element.value = element.tagName === "SELECT"
-            ? element.options[0].value
-            : "";
+    document.getElementById("status").textContent =
+        "Cleared.";
 
-    });
-
-    document.getElementById("result").style.display = "none";
-    document.getElementById("result").replaceChildren();
-
-    updateFields();
+    conversation = [];
 }
-
-updateFields();
 
 </script>
+
 </body>
 </html>
